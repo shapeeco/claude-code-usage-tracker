@@ -1,0 +1,112 @@
+{
+  "name": "claude-code-usage-tracker",
+  "displayName": "Claude Code Usage Tracker",
+  "description": "Track and visualize your Claude Code usage patterns, token consumption, and tool statistics",
+  "version": "1.0.0",
+  "publisher": "claude-code-community",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claude-usage",
+          "title": "Claude Usage",
+          "icon": "resources/icons/claude-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claude-usage": [
+        {
+          "id": "claude-usage-overview",
+          "name": "Overview"
+        },
+        {
+          "id": "claude-usage-sessions",
+          "name": "Sessions"
+        },
+        {
+          "id": "claude-usage-tools",
+          "name": "Tool Usage"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "claudeUsage.refresh",
+        "title": "Refresh Usage Data",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "claudeUsage.showDetails",
+        "title": "Show Session Details"
+      },
+      {
+        "command": "claudeUsage.exportData",
+        "title": "Export Usage Data"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "claudeUsage.refresh",
+          "when": "view == claude-usage-overview",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claude Usage Tracker",
+      "properties": {
+        "claudeUsage.updateInterval": {
+          "type": "number",
+          "default": 30,
+          "description": "Update interval in seconds for periodic refresh"
+        },
+        "claudeUsage.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show current session statistics in status bar"
+        },
+        "claudeUsage.tokenPricing": {
+          "type": "object",
+          "default": {
+            "inputTokens": 0.003,
+            "outputTokens": 0.015,
+            "cacheRead": 0.0003,
+            "cacheWrite": 0.00375
+          },
+          "description": "Token pricing per 1K tokens (USD)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.50.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "chokidar": "^3.5.3"
+  }
+}
